@@ -323,7 +323,7 @@
       }
 
       var qs = paramsSkema.toString();
-      var targetSkema = 'summa://buka' + (qs ? '?' + qs : '');
+      var targetSkema = 'summa:///buka' + (qs ? '?' + qs : '');
       var tombolBuka = document.getElementById('tombol-buka');
       if (tombolBuka) {
         tombolBuka.setAttribute('href', targetSkema);
