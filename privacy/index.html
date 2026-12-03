@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Summa</title>
+<meta name="description" content="How Summa, the receipt scanner and shared-housing expense tracker, collects, uses, and deletes your data.">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script>
+  (function (d) {
+    try {
+      var t = localStorage.getItem('summa_tema');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --latar: #F4F0E4; --kartu: #FFFDF6; --tinta: #111111; --tinta2: #565656;
+    --garis: #111111; --merek: #DFFF00;
+    --judul: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --isi: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --latar: #121418; --kartu: #1B1E26; --tinta: #F4F4F5; --tinta2: #9CA3AF;
+      --garis: #353B48; --merek: #D4F000;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --latar: #121418; --kartu: #1B1E26; --tinta: #F4F4F5; --tinta2: #9CA3AF;
+    --garis: #353B48; --merek: #D4F000;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--latar); color: var(--tinta); font: 16px/1.65 var(--isi); -webkit-text-size-adjust: 100%; }
+  .wadah { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 28px 0 8px; }
+  .merek { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font: 700 18px var(--judul); }
+  .merek img { width: 32px; height: 32px; }
+  main { padding: 16px 0 24px; }
+  .kartu { background: var(--kartu); border: 2px solid var(--garis); border-radius: 16px; box-shadow: 4px 4px 0 var(--garis); padding: 28px 24px; }
+  h1, h2 { font-family: var(--judul); line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+  h1 { font-size: clamp(28px, 6vw, 40px); }
+  h2 { font-size: 20px; margin-top: 32px; }
+  .tanggal { color: var(--tinta2); font-size: 14px; margin: 8px 0 0; }
+  .sorot { display: inline-block; background: var(--merek); color: #111111; padding: 0 6px; border-radius: 4px; font-weight: 700; }
+  p, li { color: var(--tinta); }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  a { color: inherit; text-underline-offset: 3px; }
+  footer { border-top: 2px solid var(--garis); margin-top: 32px; padding: 20px 0 40px; color: var(--tinta2); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wadah">
+    <a class="merek" href="/"><img src="/assets/images/logo.svg" width="32" height="32" alt="">Summa</a>
+  </div>
+</header>
+
+<main class="wadah">
+  <article class="kartu">
+    <h1>Privacy Policy</h1>
+    <p class="tanggal">Effective date: December 3, 2026</p>
+
+    <p>Summa is a receipt scanner and shared-housing expense tracker. It was built as a D4 Informatics Engineering thesis artefact at Politeknik Negeri Jakarta (PNJ) and Management and Science University (MSU). This policy explains what Summa collects, why, and how you can delete it.</p>
+
+    <h2>Data we collect</h2>
+    <ul>
+      <li><strong>Email address.</strong> Used to create your account, sign you in, and send one-time verification codes. Accounts are managed by Supabase Auth.</li>
+      <li><strong>Financial records you enter.</strong> Transactions, wallets, budgets, savings goals, scheduled bills, groups, and bill splits. These are stored in a Supabase PostgreSQL database protected by Row Level Security, so each record can only be read by you or by members of the group it belongs to.</li>
+      <li><strong>Photos you choose to add.</strong> Receipt photos, payment proofs, and an optional payment QR image. They are stored in private Supabase Storage buckets that are not publicly accessible.</li>
+      <li><strong>Profile details.</strong> Your display name, so group members can recognise you.</li>
+      <li><strong>Push notification token.</strong> If you allow notifications, a device token is stored so Summa can send bill reminders. You can turn notifications off at any time in your device settings.</li>
+    </ul>
+
+    <h2>How receipt scanning works</h2>
+    <ul>
+      <li>When you scan a receipt, the photo is sent over HTTPS to Summa's own OCR server, which reads the items and totals with a LayoutLMv3 model.</li>
+      <li>The OCR server keeps the photo only in a temporary file while it is being read, and deletes it as soon as the result is returned.</li>
+      <li>Receipt photos you save are re-encoded and resized before they are stored, which removes camera metadata such as location (EXIF).</li>
+      <li>An optional third-party vision model fallback exists in the server code, but it is <span class="sorot">disabled by default</span>. With the default setting, no receipt is sent to any third-party AI service.</li>
+    </ul>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not sell your data.</li>
+      <li>We do not show ads and do not use advertising or tracking SDKs.</li>
+      <li>We do not track you across other apps or websites.</li>
+    </ul>
+
+    <h2>Service providers</h2>
+    <p>Summa relies on these providers only to run the app: Supabase (authentication, database, and file storage), Railway (hosting for the OCR server), and Expo (delivery of push notifications). They process data on Summa's behalf and not for their own purposes.</p>
+
+    <h2>Delete your account</h2>
+    <p>You can permanently delete your account and all associated data from inside the app: open <strong>Profile</strong>, then tap <strong>Delete Account</strong>. This removes your sign-in account, profile, financial records, and stored receipt photos, and clears the data saved on your device. Shared group records that other members still depend on are kept, but are unlinked from your account.</p>
+    <p>To protect the other members of your groups, deletion is paused while you still have unsettled shared bills, or while you lead a group that still has other members. Settle the bills or hand over the group first, then delete.</p>
+
+    <h2>Children</h2>
+    <p>Summa is not directed at children under 13 and does not knowingly collect their data.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted on this page with an updated effective date.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions or data requests, contact the developer at the feedback email shown on Summa's TestFlight or App Store page.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="wadah"><a href="/">summa.uno</a></div>
+</footer>
+</body>
+</html>
