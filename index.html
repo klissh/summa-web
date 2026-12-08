@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summa: scan receipts, settle splits</title>
-<meta name="description" content="A personal and shared finance app for housemates, with a receipt scanner. Research test build for Android.">
+<meta name="description" content="A personal and shared finance app for housemates, with a receipt scanner. Research test build for Android, Huawei, and iPhone (TestFlight).">
 <!-- Pratinjau tautan (WhatsApp, Telegram). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Summa">
 <meta property="og:title" content="Summa: scan receipts, settle splits">
-<meta property="og:description" content="A personal and shared finance app for housemates, with a receipt scanner. Research test build for Android.">
+<meta property="og:description" content="A personal and shared finance app for housemates, with a receipt scanner. Research test build for Android, Huawei, and iPhone (TestFlight).">
 <meta property="og:url" content="https://summa.uno/">
 <meta property="og:image" content="https://summa.uno/assets/images/icon.png">
 <meta property="og:image:type" content="image/png">
@@ -242,9 +242,19 @@
   .dua { display: grid; gap: 28px; align-items: start; }
   .dua > * { min-width: 0; }
   @media (min-width: 900px) { .dua { grid-template-columns: 1fr 1fr; } }
+  .pasang-tab { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+  .pasang-tab button { border: 2px solid var(--garis); background: var(--kartu); color: var(--tinta); border-radius: 10px; min-height: 44px; padding: 8px 10px; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .15s ease; }
+  .pasang-tab button:active { transform: scale(.97); }
+  .pasang-tab button[aria-selected="true"] { background: var(--merek); color: #111111; border-color: var(--garis); box-shadow: 3px 3px 0 var(--bayangan); }
+  .pasang-panel[hidden] { display: none !important; }
   .pasang { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 16px; }
   .pasang li { counter-increment: p; display: grid; grid-template-columns: 36px 1fr; gap: 12px; }
   .pasang li::before { content: counter(p); width: 36px; height: 36px; display: grid; place-items: center; background: var(--biru); color: #111111; border: 2px solid var(--garis); border-radius: 10px; box-shadow: 2px 2px 0 var(--bayangan); font-weight: 800; }
+  .pasang-aksi { display: flex; flex-wrap: wrap; gap: 12px; }
+  .salin-testflight .label-tersalin { display: none; }
+  .salin-testflight[data-tersalin="1"] .label-normal { display: none; }
+  .salin-testflight[data-tersalin="1"] .label-tersalin { display: inline; }
+  .salin-testflight[data-tersalin="1"] { background: var(--sorot); color: #111111; }
   details { background: var(--kartu); border: 2px solid var(--garis); border-radius: 12px; box-shadow: 3px 3px 0 var(--bayangan); margin-bottom: 14px; }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; font-weight: 800; }
   summary::-webkit-details-marker { display: none; }
@@ -256,17 +266,26 @@
 
   .ajakan { margin-top: 56px; background: #DFFF00; color: #111111; border-color: var(--garis); text-align: center; padding: 36px 20px; }
   .ajakan h2 { font-size: clamp(26px, 5vw, 36px); margin-bottom: 18px; }
+  .ajakan-aksi { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .ajakan .tombol { background: #FFFDF6; }
+  .ajakan .tombol.sunyi { background: #111111; color: #FFFDF6; }
   footer { margin-top: 56px; border-top: 2px solid var(--garis); padding: 24px 0 40px; color: var(--tinta2); font-size: 13px; }
   .kaki-isi { display: flex; align-items: center; gap: 12px; }
   .logo-kaki { width: 28px; height: 28px; display: block; flex-shrink: 0; object-fit: contain; }
 
-  dialog { width: calc(100% - 32px); max-width: 420px; padding: 24px; border: 2.5px solid var(--garis); border-radius: 16px; box-shadow: 6px 6px 0 var(--bayangan); background: var(--kartu); color: var(--tinta); }
+  dialog { width: calc(100% - 32px); max-width: 460px; padding: 24px; border: 2.5px solid var(--garis); border-radius: 16px; box-shadow: 6px 6px 0 var(--bayangan); background: var(--kartu); color: var(--tinta); }
   dialog::backdrop { background: rgba(0, 0, 0, .6); }
   dialog[open] { animation: naik .25s ease; }
-  dialog h3 { font-size: 21px; margin-bottom: 10px; }
-  dialog p { margin-bottom: 12px; font-size: 15px; color: var(--tinta2); }
+  .dialog-atas { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .tutup-x { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: 2px solid var(--garis); border-radius: 10px; background: var(--redup); color: var(--tinta); font: 800 22px/1 var(--judul); cursor: pointer; }
+  .pil.kecil { background: var(--biru); font-size: 11px; padding: 3px 10px; margin-bottom: 8px; }
+  dialog h3 { font-size: 21px; margin-bottom: 0; }
+  .langkah-ios { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: ios; display: grid; gap: 12px; font-size: 14.5px; color: var(--tinta); }
+  .langkah-ios li { counter-increment: ios; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+  .langkah-ios li::before { content: counter(ios); width: 28px; height: 28px; display: grid; place-items: center; background: var(--biru); color: #111111; border: 2px solid var(--garis); border-radius: 8px; box-shadow: 2px 2px 0 var(--bayangan); font: 800 13px var(--judul); }
+  .dialog-aksi { display: grid; gap: 10px; margin-bottom: 14px; }
   dialog .tombol { width: 100%; }
+  .catatan-ios { font-size: 12.5px; line-height: 1.5; color: var(--tinta2); margin: 0; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -307,9 +326,7 @@
         <svg class="bulan" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
         <svg class="surya" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
       </button>
-      <a class="tombol kecil" href="https://github.com/klissh/summa-web/releases/latest/download/Summa.apk" download>
-        <span><span class="panjang"><span data-l="id">Unduh </span><span data-l="en">Get </span></span>APK</span>
-      </a>
+      <a class="tombol kecil" href="#pasang"><span data-l="id">Unduh</span><span data-l="en">Get App</span></a>
     </div>
   </div>
 </header>
@@ -331,11 +348,14 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
           <span data-l="id">Unduh untuk Android (.apk)</span><span data-l="en">Download for Android (.apk)</span>
         </a>
-        <button class="tombol sunyi buka-ios" type="button"><span data-l="id">Saya pakai iPhone</span><span data-l="en">I use an iPhone</span></button>
+        <button class="tombol sunyi buka-ios" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+          <span data-l="id">Unduh untuk iPhone (TestFlight)</span><span data-l="en">Download for iPhone (TestFlight)</span>
+        </button>
       </div>
       <p class="keterangan muncul" style="--i:4">
-        <span data-l="id">Satu berkas APK untuk Android dan Huawei (EMUI atau HarmonyOS 2 sampai 4). Ukuran sekitar 133 MB.</span>
-        <span data-l="en">One APK for Android and Huawei (EMUI or HarmonyOS 2 to 4). About 133 MB.</span>
+        <span data-l="id">Android &amp; Huawei lewat satu berkas APK (~133 MB, EMUI / HarmonyOS 2–4). iPhone tersedia resmi lewat Apple TestFlight.</span>
+        <span data-l="en">Android &amp; Huawei via one APK (~133 MB, EMUI / HarmonyOS 2–4). iPhone is officially available via Apple TestFlight.</span>
       </p>
     </div>
 
@@ -476,14 +496,33 @@
   <section id="pasang">
     <div class="wadah dua">
       <div class="muncul">
-        <h2 class="judul-bagian"><span data-l="id">Cara memasang di Android</span><span data-l="en">Install on Android</span></h2>
-        <p class="pengantar"><span data-l="id">Tiga langkah, tanpa Play Store.</span><span data-l="en">Three steps, no Play Store.</span></p>
-        <ol class="pasang">
-          <li><span><span data-l="id">Ketuk tombol unduh, lalu tunggu berkasnya selesai.</span><span data-l="en">Tap the download button and wait for the file to finish.</span></span></li>
-          <li><span><span data-l="id">Buka berkasnya. Kalau ponsel meminta izin, pilih <strong>Izinkan dari sumber ini</strong>.</span><span data-l="en">Open the file. If your phone asks, choose <strong>Allow from this source</strong>.</span></span></li>
-          <li><span><span data-l="id">Ketuk <strong>Pasang</strong>, lalu buka Summa dan daftar dengan surel.</span><span data-l="en">Tap <strong>Install</strong>, then open Summa and sign up with your email.</span></span></li>
-        </ol>
-        <a class="tombol" href="https://github.com/klissh/summa-web/releases/latest/download/Summa.apk" download><span data-l="id">Unduh Summa.apk</span><span data-l="en">Download Summa.apk</span></a>
+        <h2 class="judul-bagian"><span data-l="id">Cara memasang</span><span data-l="en">How to install</span></h2>
+        <p class="pengantar"><span data-l="id">Pilih perangkatmu: Android, Huawei, atau iPhone.</span><span data-l="en">Choose your device: Android, Huawei, or iPhone.</span></p>
+        <div class="pasang-tab" role="tablist" aria-label="Platform">
+          <button type="button" role="tab" id="pt-android" aria-controls="pp-android" aria-selected="true">Android &amp; Huawei (.apk)</button>
+          <button type="button" role="tab" id="pt-ios" aria-controls="pp-ios" aria-selected="false" tabindex="-1">iPhone (TestFlight)</button>
+        </div>
+        <div class="pasang-panel" role="tabpanel" id="pp-android" aria-labelledby="pt-android">
+          <ol class="pasang">
+            <li><span><span data-l="id">Ketuk tombol unduh, lalu tunggu berkasnya selesai.</span><span data-l="en">Tap the download button and wait for the file to finish.</span></span></li>
+            <li><span><span data-l="id">Buka berkasnya. Kalau ponsel meminta izin, pilih <strong>Izinkan dari sumber ini</strong>.</span><span data-l="en">Open the file. If your phone asks, choose <strong>Allow from this source</strong>.</span></span></li>
+            <li><span><span data-l="id">Ketuk <strong>Pasang</strong>, lalu buka Summa dan daftar dengan surel.</span><span data-l="en">Tap <strong>Install</strong>, then open Summa and sign up with your email.</span></span></li>
+          </ol>
+          <div class="pasang-aksi">
+            <a class="tombol" href="https://github.com/klissh/summa-web/releases/latest/download/Summa.apk" download><span data-l="id">Unduh Summa.apk</span><span data-l="en">Download Summa.apk</span></a>
+          </div>
+        </div>
+        <div class="pasang-panel" role="tabpanel" id="pp-ios" aria-labelledby="pt-ios" hidden>
+          <ol class="pasang">
+            <li><span><span data-l="id">Pasang aplikasi resmi <strong>TestFlight</strong> (gratis dari Apple App Store) di iPhone-mu.</span><span data-l="en">Install the official <strong>TestFlight</strong> app (free from the Apple App Store) on your iPhone.</span></span></li>
+            <li><span><span data-l="id">Ketuk tombol di bawah untuk membuka tautan undangan Summa, lalu pilih <strong>Start Testing → Install</strong> (resmi Apple, tanpa kabel/laptop).</span><span data-l="en">Tap the button below to open Summa's invite link, then choose <strong>Start Testing → Install</strong> (official Apple beta, no cable or laptop needed).</span></span></li>
+            <li><span><span data-l="id">Buka <strong>Summa</strong> di iPhone dan daftar dengan surel (kode OTP 6 angka).</span><span data-l="en">Open <strong>Summa</strong> on your iPhone and sign up with your email (6-digit OTP code).</span></span></li>
+          </ol>
+          <div class="pasang-aksi">
+            <a class="tombol" href="https://testflight.apple.com/join/QSfwrzfb" target="_blank" rel="noopener noreferrer"><span data-l="id">Buka di Apple TestFlight</span><span data-l="en">Open in Apple TestFlight</span></a>
+            <button class="tombol sunyi salin-testflight" type="button" aria-live="polite"><span class="label-normal"><span data-l="id">Salin Tautan TestFlight</span><span data-l="en">Copy TestFlight Link</span></span><span class="label-tersalin"><span data-l="id">Tersalin!</span><span data-l="en">Copied!</span></span></button>
+          </div>
+        </div>
       </div>
       <div class="muncul" style="--i:1">
         <h2 class="judul-bagian"><span data-l="id">Tanya jawab</span><span data-l="en">FAQ</span></h2>
@@ -498,7 +537,7 @@
         </details>
         <details>
           <summary><span data-l="id">Bagaimana jika saya memakai iPhone?</span><span data-l="en">What if I use an iPhone?</span></summary>
-          <div><span data-l="id">Versi iPhone masih dikembangkan. Kamu bisa dijadwalkan mencoba di perangkat yang disediakan.</span><span data-l="en">The iPhone version is still in development. You can arrange to try it on a provided device.</span><br><button class="tombol sunyi kecil buka-ios" type="button"><span data-l="id">Lihat keterangan iPhone</span><span data-l="en">See iPhone details</span></button></div>
+          <div><span data-l="id">Summa kini resmi tersedia untuk iPhone melalui <strong>Apple TestFlight</strong> (iOS Beta, tanpa kabel atau laptop). Pasang aplikasi gratis <strong>TestFlight</strong> dari App Store, lalu buka tautan undangan Summa. Opsi meminjam perangkat uji peneliti juga tetap tersedia bila diperlukan.</span><span data-l="en">Summa is now officially available for iPhone via <strong>Apple TestFlight</strong> (iOS Beta, no cable or laptop needed). Install the free <strong>TestFlight</strong> app from the App Store, then open Summa's invite link. Borrowing a researcher test device also remains available if needed.</span><br><button class="tombol sunyi kecil buka-ios" type="button"><span data-l="id">Panduan &amp; tautan TestFlight</span><span data-l="en">TestFlight guide &amp; link</span></button></div>
         </details>
         <details>
           <summary><span data-l="id">Bagaimana cara mendaftar akun?</span><span data-l="en">How do I create an account?</span></summary>
@@ -511,7 +550,13 @@
   <div class="wadah">
     <div class="kartu ajakan muncul">
       <h2><span data-l="id">Coba, lalu beri tahu kami pendapatmu.</span><span data-l="en">Try it, then tell us what you think.</span></h2>
-      <a class="tombol" href="https://github.com/klissh/summa-web/releases/latest/download/Summa.apk" download><span data-l="id">Unduh untuk Android (.apk)</span><span data-l="en">Download for Android (.apk)</span></a>
+      <div class="ajakan-aksi">
+        <a class="tombol" href="https://github.com/klissh/summa-web/releases/latest/download/Summa.apk" download><span data-l="id">Unduh untuk Android (.apk)</span><span data-l="en">Download for Android (.apk)</span></a>
+        <button class="tombol sunyi buka-ios" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+          <span data-l="id">Unduh untuk iPhone (TestFlight)</span><span data-l="en">Download for iPhone (TestFlight)</span>
+        </button>
+      </div>
     </div>
   </div>
 </main>
@@ -524,10 +569,22 @@
 </footer>
 
 <dialog id="dialog-ios" aria-labelledby="judul-ios">
-  <h3 id="judul-ios"><span data-l="id">Versi iPhone belum tersedia</span><span data-l="en">iPhone version not available yet</span></h3>
-  <p><span data-l="id">Summa untuk iPhone masih dalam tahap pengembangan. Memasang aplikasi uji coba di iPhone memerlukan izin khusus dari Apple yang belum dimiliki.</span><span data-l="en">Summa for iPhone is still in development. Installing a test app on iPhone needs special permission from Apple that we do not have yet.</span></p>
-  <p><span data-l="id">Kamu tetap bisa ikut mencoba. Hubungi peneliti untuk dijadwalkan memakai perangkat yang disediakan.</span><span data-l="en">You can still take part. Contact the researcher to arrange a session on a provided device.</span></p>
-  <button class="tombol" type="button" id="tutup-ios" autofocus><span data-l="id">Mengerti</span><span data-l="en">Got it</span></button>
+  <div class="dialog-atas">
+    <div>
+      <span class="pil kecil">iOS Beta via Apple TestFlight</span>
+      <h3 id="judul-ios"><span data-l="id">Pasang Summa di iPhone (Apple TestFlight)</span><span data-l="en">Install Summa on iPhone (Apple TestFlight)</span></h3>
+    </div>
+    <button class="tutup-x" type="button" id="tutup-ios"><span aria-hidden="true">×</span><span class="sr"><span data-l="id">Tutup</span><span data-l="en">Close</span></span></button>
+  </div>
+  <ol class="langkah-ios">
+    <li><span><span data-l="id">Pasang aplikasi resmi <strong>TestFlight</strong> (gratis dari Apple App Store).</span><span data-l="en">Install the official <strong>TestFlight</strong> app (free from the Apple App Store).</span></span></li>
+    <li><span><span data-l="id">Ketuk tombol di bawah (atau buka ulang tautan ini), lalu pilih <strong>Start Testing → Install</strong> untuk memasang Summa (resmi Apple, tanpa kabel/laptop).</span><span data-l="en">Tap the button below (or reopen this link), then choose <strong>Start Testing → Install</strong> to install Summa (official Apple beta, no cable or laptop needed).</span></span></li>
+  </ol>
+  <div class="dialog-aksi">
+    <a class="tombol" href="https://testflight.apple.com/join/QSfwrzfb" target="_blank" rel="noopener noreferrer" autofocus><span data-l="id">Buka di Apple TestFlight</span><span data-l="en">Open in Apple TestFlight</span></a>
+    <button class="tombol sunyi salin-testflight" type="button" aria-live="polite"><span class="label-normal"><span data-l="id">Salin Tautan TestFlight</span><span data-l="en">Copy TestFlight Link</span></span><span class="label-tersalin"><span data-l="id">Tersalin!</span><span data-l="en">Copied!</span></span></button>
+  </div>
+  <p class="catatan-ios"><span data-l="id">Membuka dari laptop? Salin tautan di atas untuk dikirim ke iPhone-mu. Opsi meminjam perangkat uji peneliti tetap tersedia bila diperlukan untuk sesi uji.</span><span data-l="en">Opening from a laptop? Copy the link above to send to your iPhone. Borrowing a researcher test device also remains available if needed for a study session.</span></p>
 </dialog>
 
 <script>
@@ -582,7 +639,7 @@
   }
 
   /* tab peraga ponsel: berputar sendiri sampai disentuh pengguna */
-  var tab = semua('[role="tab"]'), panel = semua('[role="tabpanel"]'), aktif = 0, putar = null;
+  var tab = semua('.peraga [role="tab"]'), panel = semua('.peraga [role="tabpanel"]'), aktif = 0, putar = null;
   var peraga = document.querySelector('.peraga'), tombolJeda = document.getElementById('jeda'), dijeda = false;
   function pilih(n) {
     aktif = (n + tab.length) % tab.length;
@@ -629,18 +686,75 @@
   salinan.setAttribute('aria-hidden', 'true');
   pita.querySelector('.rel').appendChild(salinan);
 
-  /* keterangan iPhone */
+  /* tab panduan pasang (terpisah dari tab peraga ponsel) */
+  var tabPasang = semua('#pasang .pasang-tab [role="tab"]'), panelPasang = semua('#pasang .pasang-panel[role="tabpanel"]');
+  function pilihPasang(n) {
+    if (!tabPasang.length) return;
+    var indeks = (n + tabPasang.length) % tabPasang.length;
+    tabPasang.forEach(function (t, i) {
+      var ya = i === indeks;
+      t.setAttribute('aria-selected', String(ya));
+      t.tabIndex = ya ? 0 : -1;
+    });
+    panelPasang.forEach(function (p, i) {
+      p.hidden = i !== indeks;
+    });
+  }
+  tabPasang.forEach(function (t, i) {
+    t.addEventListener('click', function () { pilihPasang(i); });
+    t.addEventListener('keydown', function (e) {
+      var arah = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!arah) return;
+      e.preventDefault();
+      var lanjut = (i + arah + tabPasang.length) % tabPasang.length;
+      pilihPasang(lanjut);
+      tabPasang[lanjut].focus();
+    });
+  });
+  pilihPasang(/iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 1 : 0);
+
+  /* panduan iPhone (Apple TestFlight) & tombol salin tautan */
+  var URL_TESTFLIGHT = 'https://testflight.apple.com/join/QSfwrzfb';
+  function salinTeks(teks) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(teks).catch(function () { return salinCadangan(teks); });
+    }
+    return Promise.resolve(salinCadangan(teks));
+  }
+  function salinCadangan(teks) {
+    try {
+      var kotak = document.createElement('textarea');
+      kotak.value = teks;
+      kotak.setAttribute('readonly', '');
+      kotak.style.position = 'fixed';
+      kotak.style.opacity = '0';
+      document.body.appendChild(kotak);
+      kotak.select();
+      document.execCommand('copy');
+      document.body.removeChild(kotak);
+    } catch (e) {}
+  }
+  semua('.salin-testflight').forEach(function (b) {
+    var jedaSalin = null;
+    b.addEventListener('click', function () {
+      salinTeks(URL_TESTFLIGHT).then(function () {
+        b.setAttribute('data-tersalin', '1');
+        clearTimeout(jedaSalin);
+        jedaSalin = setTimeout(function () { b.removeAttribute('data-tersalin'); }, 2000);
+      });
+    });
+  });
+
   var dialog = document.getElementById('dialog-ios');
   semua('.buka-ios').forEach(function (b) {
     b.addEventListener('click', function () {
       // showModal mengunci fokus dan menyediakan tombol Esc tanpa kode tambahan.
       if (typeof dialog.showModal === 'function') dialog.showModal();
-      else alert(akar.lang === 'en'
-        ? 'The iPhone version is still in development. Contact the researcher to try Summa on a provided device.'
-        : 'Versi iPhone masih dalam tahap pengembangan. Hubungi peneliti untuk mencoba Summa di perangkat yang disediakan.');
+      else window.open(URL_TESTFLIGHT, '_blank', 'noopener,noreferrer');
     });
   });
   document.getElementById('tutup-ios').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
 })();
 </script>
 </body>
